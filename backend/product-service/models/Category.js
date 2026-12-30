@@ -35,7 +35,7 @@ const CategorySchema = new mongoose.Schema({
 });
 
 // Generate slug from name
-CategorySchema.pre('save', function(next) {
+CategorySchema.pre('validate', function(next) {
   if (this.isModified('name')) {
     this.slug = this.name.toLowerCase().replace(/[^a-z0-9]/g, '-').replace(/-+/g, '-');
   }
